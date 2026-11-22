@@ -57,15 +57,15 @@ Bij elk kader geldt comply or explain: wijk je af, leg dan uit waarom. De produc
 
 Besluit van sim007 (20 november 2026): de pipeline bestaat uit stappen, met quality gates. Besluit van 20 november (later): Pipeline en Dashboard zijn deelproducten van FCD, voor alle showcases; wat per showcase verschilt staat in de configuratie.
 
-**De configuratie van deze showcase staat in [fcd/fcd-demo.fcd.yaml](fcd/fcd-demo.fcd.yaml)** (één bron, in het FCD-model):
+**De configuratie van deze showcase staat in [fcd/fcd-demo.fcd.yaml](fcd/fcd-demo.fcd.yaml)**, in het FCD-model. Het is een kopie: de bron is `fcd` (`fcd/fcd/*.fcd.yaml`, besluit sim007, 22 november 2026).
 - `Pipeline`: vastgelegde versie van de Pipeline, bron (`local-git`: een lokale git-server, geen push naar remote), trigger (`dashboard-button`: de startknop op het Dashboard; alleen wat op `main` gemerged is), uitrollen (docker-compose, het hele deelproduct), releasen (lokale tag en changelog, geen GitHub Release), de stappen in volgorde, de stappen in de backlog, en de demo (`demo-start`, de klaarstaande branches, opwarmen);
 - `Step`: de tien stappen; per stap het niveau (`level: container` voor statische controle, unittests, contracttest en bouwen: die draaien per container), en voor de demo ingekorte stappen (`shortened`, met hun afwijking); de backlogstappen (grijs op het Dashboard);
-- `QualityGate`: code-, bouw-, security- en uitrolgate en de goedkeuring, met hun drempels. De goedkeuring is de knop op het Dashboard, twee keer: bij de start en vóór het releasen (besluit sim007, 21 november 2026);
-- `Explanation`: goedgekeurde afwijkingen op een gate (gate, regel, reden, goedkeurder, einddatum);
+- `QualityGate`: code-, bouw-, security- en uitrolgate en de Goedkeuring, met hun drempels; elke gate verwijst naar zijn kader (`quality-gate-<naam>`, de Goedkeuring naar `human-approves`). De goedkeuring is de knop op het Dashboard, twee keer: bij de start en vóór het releasen (besluit sim007, 21 november 2026);
+- `Explanation`: goedgekeurde afwijkingen (kader, gate of stap, regel, reden, goedkeurder, einddatum); nooit op een kader met `explainAllowed: false`;
 - `Dashboard`: vastgelegde versie van het Dashboard;
 - `Environment`: poorten en projectnamen van deze showcase.
 
-Een drempel of stap wijzigen is een pull request op deze repository, door sim007 gemerged. De Pipeline volgt de nieuwe configuratie bij de volgende run, zonder codewijziging.
+Een drempel, stap, kader of afwijking wijzigen gaat in `fcd`: een issue in `fcd`, daarna een pull request daar, door sim007 gemerged. Deze repository neemt de bestanden daarna over (een diff laat zien dat ze gelijk zijn). De Pipeline volgt de nieuwe configuratie bij de volgende run, zonder codewijziging.
 
 - Valt een gate dicht, dan stopt de pipeline: niet uitrollen, niet releasen.
 - Een noodpatch gaat door dezelfde stappen en gates. Kader: CI/CD – the only way to production, ook bij spoed (explain niet toegestaan).

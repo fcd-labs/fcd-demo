@@ -22,7 +22,7 @@ Vanuit de map `fcd-labs`. Pipeline en Dashboard zijn van FCD; deze showcase gebr
 
 ## 2. De showcase Demo (± 3 min, site)
 
-/showcases/demo/: de intent Bestellen, het deelproduct, de productplaat (wat zit in wat: product, deelproduct, containers, stubs) en de procesplaat.
+/showcases/demo/: de intent Bestellen, het deelproduct, de productplaat (wat zit in wat: product, deelproduct, containers, stubs) en de Full Circle Delivery-plaat.
 
 ## 3. De fout zien (± 2 min)
 

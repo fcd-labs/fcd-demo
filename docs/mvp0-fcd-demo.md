@@ -46,7 +46,7 @@ De productplaat op de site: wat zit in wat (product, deelproduct, containers, st
 Een bewuste fout in Bestellen 1.0.0: een bestelling komt niet aan bij de bar, door een typfout in de broncode. In het deelproduct is de fout zichtbaar (rood naar bar) en het key result op het Dashboard is rood. De patch 1.0.1 herstelt de typfout; daarna is alles groen. Zo sluit de cirkel: meten, leren, herstellen.
 
 **V3. Hoe start de pipeline op het Dashboard?**
-Met een knop op het Dashboard die sim007 indrukt, als mensgate. Zijn naam komt in de logregel als "wie triggert". De pull request met de patch is dan al gemerged in de lokale git.
+Met een knop op het Dashboard die sim007 indrukt, als goedkeuring. Zijn naam komt in de logregel als "wie triggert". De pull request met de patch is dan al gemerged in de lokale git.
 
 **V4. Hoe zie je de stappen voor services en deelproduct?**
 Per container (frontend en backend) een eigen rij met de stappen tot en met bouwen en testen. Daaronder één rij voor het deelproduct Bestellen als geheel: integratie, security, deployen, end-to-end, releasen. Zo is zichtbaar dat containers een eigen lifecycle hebben en het deelproduct samen wordt uitgerold.
@@ -86,10 +86,10 @@ Met een korte samenvatting van wat de kijker zag (de cirkel rond: intent, bouwen
 |---|---|---|---|
 | 0 | Voorbereiding: `./fcd demo reset`; FCD (Pipeline, Dashboard) en ShowKitchen 1.0.0 draaien | Mac | vooraf |
 | 1 | Het verhaal: waarom FCD, de cirkel, de praatplaat | site: /verhaal-presentatie/ | 5 min |
-| 2 | De showcase Demo: intent Bestellen, deelproduct, productplaat (wat zit in wat), procesplaat | site: /showcases/demo/ | 3 min |
+| 2 | De showcase Demo: intent Bestellen, deelproduct, productplaat (wat zit in wat), Full Circle Delivery-plaat | site: /showcases/demo/ | 3 min |
 | 3 | De fout zien: een bestelling plaatsen; de bar krijgt niets. Op het Dashboard is het key result rood (stub bar) | ShowKitchen 1.0.0, Dashboard | 2 min |
 | 4 | De patch: de klaarstaande wijziging (typfout in de broncode) als pull request, lokaal gemerged | lokale git | 2 min |
-| 5 | De pipeline: sim007 drukt op de knop (mensgate); live de stappen per container en voor het deelproduct, de gates, de grijze backlogstappen en de ingekorte stappen met explain | Dashboard | 5 min |
+| 5 | De pipeline: sim007 drukt op de knop (goedkeuring); live de stappen per container en voor het deelproduct, de gates, de grijze backlogstappen en de ingekorte stappen met explain | Dashboard | 5 min |
 | 6 | Het resultaat: Bestellen 1.0.1, de changelog-tab, een nieuwe bestelling komt aan bij de bar, het key result is groen | ShowKitchen 1.0.1, Dashboard | 2 min |
 | 7 | Afsluiting: samenvatting, backlog van mvp0, en de vraag: wat vind je van het model? | — | 3 min |
 | 8 | Na de demo: run en statusrapport bewaren als sim007 dat wil; daarna "Demo opnieuw" | Dashboard | na afloop |
@@ -180,7 +180,7 @@ Een agent op de Mac die de pipeline is, voor elke showcase. Hij leest de configu
 | Bouwgate | 4–5 | Images gebouwd, integratietests groen |
 | Securitygate | 6–7 | Geen kritieke of hoge kwetsbaarheden, geen geheimen, libraries vers genoeg, licenties toegestaan |
 | Uitrolgate | 8–9 | Uitrol gelukt, end-to-end groen |
-| Mensgate | start en vóór 10 | sim007 keurt goed (de knop op het Dashboard) |
+| Goedkeuring | start en vóór 10 | sim007 keurt goed (de knop op het Dashboard) |
 
 - Valt een gate dicht, dan stopt de pipeline. Er wordt niet uitgerold of gereleased.
 - **NFR: de pipeline duurt maximaal 5 minuten** (V8). Afwijking, alleen voor de demo: scan uit cache, end-to-end alleen het kernpad, images opgewarmd.
@@ -192,7 +192,7 @@ Eén Dashboard voor alle showcases, per showcase geconfigureerd en met eigen dat
 **Voor de demo toont het alleen de showcase Demo, geen FCD-deelproducten.**
 
 1. **Het key result:** aangekomen bij keuken, bar en kassa, met expliciet "stub"; rood bij 1.0.0, groen bij 1.0.1.
-2. **De startknop** voor de pipeline (mensgate), met de naam van sim007 in de logregel.
+2. **De startknop** voor de pipeline (goedkeuring), met de naam van sim007 in de logregel.
 3. **Live weergave van de pipeline**, zonder verversen (Server-Sent Events of WebSockets; stel voor):
    - per container (frontend, backend) een rij tot en met bouwen en testen; daaronder een rij voor het deelproduct;
    - per stap: wachtend, bezig (met lopende tijd), gelukt, mislukt, overgeslagen;
