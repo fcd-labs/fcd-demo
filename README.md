@@ -1,5 +1,7 @@
 # fcd-demo
 
+> FCD-demo is het experiment van FCD-mvp0: werkend en bevroren als referentie (tag `fcd-demo-experiment`). De volgende showcase volgens de FCD-werkwijze is FCD-startup.
+
 De showcase Demo van [Full Circle Delivery](https://fcd-labs.github.io/fcd/): de way of working die het product [sk-bestellen](https://github.com/fcd-labs/sk-bestellen) (het deelproduct Bestellen van ShowKitchen) voortbrengt. Deze repository bevat geen code: alleen de way of working, de configuratie en de data van de showcase, en het Playwright-script van het filmpje van de demo.
 
 Meer over deze showcase: https://fcd-labs.github.io/fcd/showcases/demo/
