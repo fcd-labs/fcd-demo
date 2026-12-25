@@ -84,7 +84,7 @@ git clone https://github.com/fcd-labs/fcd.git
 for r in fcd-demo sk-bestellen fcd-pipeline fcd-dashboard; do
   git clone https://github.com/fcd-labs/$r.git && git -C $r checkout fcd-demo-mvp0
 done
-git -C sk-bestellen fetch origin patch/1.0.1:patch/1.0.1
+git -C sk-bestellen fetch origin refs/tags/patch-1.0.1:refs/heads/patch/1.0.1
 ./fcd-pipeline/fcd check
 ./fcd-pipeline/fcd demo seed
 mkdir -p ~/.fcd/demo/state
